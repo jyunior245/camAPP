@@ -1,20 +1,27 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from "@react-navigation/native";
+import { createStackNavigator } from "@react-navigation/stack";
+import { useState } from "react";
+import CameraScreen from "./src/views/CameraScreen";
+import GalleryScreen from "./src/views/GalleryScreen";
+import { Photo } from "./src/model/entities/Photo";
+
+const Stack = createStackNavigator();
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+  const [photos, setPhotos] = useState<Photo[]>([]);
+
+  return (<NavigationContainer>
+    <Stack.Navigator initialRouteName="Camera">
+      <Stack.Screen
+        name="Camera"
+        component={CameraScreen}
+        initialParams={{ photos, setPhotos }}
+      />
+      <Stack.Screen
+        name="Gallery"
+        component={GalleryScreen}
+        initialParams={{ photos }}
+      />
+    </Stack.Navigator> </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
